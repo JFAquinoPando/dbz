@@ -7,5 +7,9 @@ Route::get('/', function () {
 });
 
 Route::get('/personajes', function () {
-    return view('welcome');
+    return [
+
+    ];
 });
+
+"php artisan make:model Personaje -m";
