@@ -26,6 +26,14 @@ Route::get("/personaje/{id}", function(string $id){
     return Personaje::findOrFail($id);
 });
 
+Route::get("/personaje-vista/{id}", function(string $id){
+    return view("personaje", ["personaje" => Personaje::findOrFail($id)]);
+});
+
+Route::get("/personajes-vista", function(){
+    return view("personajes", ["personajes" => Personaje::all()]);
+});
+
 
 Route::get('/', function () {
     return view('welcome');
