@@ -43,5 +43,9 @@ Route::get('/personajes', function () {
     return Personaje::all();
 });
 
+Route::get("/crear-personaje", function(){
+    return view("formulario-personajes");
+});
+
 
 "php artisan make:model Personaje -m";
