@@ -1,5 +1,6 @@
 <?php
 use App\Models\Personaje;
+use App\Models\Planeta;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 
@@ -47,5 +48,47 @@ Route::get("/crear-personaje", function(){
     return view("formulario-personajes");
 });
 
+use Illuminate\Http\Request;
+Route::post("/guardar-personaje", function(Request $peticion){
+    //var_dump($peticion->all());
+    $personaje = Personaje::create([
+            "nombre" => $peticion->input("nombre"),
+            "ki" => $peticion->input("ki"),
+            "max_ki" => $peticion->input("max_ki"),
+            "raza" => $peticion->input("raza"),
+            "descripcion" => $peticion->input("descripcion"),
+            "imagen" => $peticion->input("imagen"),
+    ]);
+
+     // Almacenar un mensaje en la sesión
+    session()->flash('mensaje', "PERSONAJE {$personaje->nombre} CREADO");
+
+    // Redirigir de nuevo al formulario
+    return redirect()->back();
+});
+
 
 "php artisan make:model Personaje -m";
+
+
+Route::get("/planetas", function(){
+    return Planeta::all();
+    /* return [
+        "Tierra",
+        "Veggetta",
+        "De Bills",
+        "Namekusei",
+        "Kaio",
+        "Yadorath"
+    ]; */
+});
+
+Route::post("/planeta", function(Request $planeta){
+    return Planeta::create([
+        "nombre" => $planeta->input("planeta_nuevo")
+    ]);
+});
+
+Route::get("/formulario-planeta", function(){
+    return view("cargar-planetas");
+});
