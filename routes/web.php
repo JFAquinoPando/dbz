@@ -48,6 +48,14 @@ Route::get("/crear-personaje", function(){
     return view("formulario-personajes");
 });
 
+
+Route::get("/personaje/{id}", function($id){
+    $personaje = Personaje::find($id);
+    return view("personaje-contenido", 
+        ["dato" => $personaje]);
+});
+
+
 use Illuminate\Http\Request;
 Route::post("/guardar-personaje", function(Request $peticion){
     //var_dump($peticion->all());
